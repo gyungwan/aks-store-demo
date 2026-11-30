@@ -18,12 +18,12 @@ images:
   newName: acrdemohubgwlee.azurecr.io/library/busybox
 - name: ghcr.io/azure-samples/aks-store-demo/order-service
   newName: acrdemohubgwlee.azurecr.io/aks-store-demo/order-service
-  newTag: 5b5a15c0159f17f5c12880bbf3c425508aabe550
+  newTag: d07928c9070d0c19ff96f3887ac9bfd111d12db6
 - name: ghcr.io/azure-samples/aks-store-demo/product-service
   newName: acrdemohubgwlee.azurecr.io/aks-store-demo/product-service
-  newTag: 5b5a15c0159f17f5c12880bbf3c425508aabe550
+  newTag: d07928c9070d0c19ff96f3887ac9bfd111d12db6
 - name: ghcr.io/azure-samples/aks-store-demo/store-front
   newName: acrdemohubgwlee.azurecr.io/aks-store-demo/store-front
-  newTag: 5b5a15c0159f17f5c12880bbf3c425508aabe550
+  newTag: d07928c9070d0c19ff96f3887ac9bfd111d12db6
 - name: rabbitmq
   newName: acrdemohubgwlee.azurecr.io/library/rabbitmq
