@@ -22,11 +22,29 @@ permissions:
 
 env:
   ACR_NAME: ${{ vars.ACR_NAME }}
-  IMAGE_TAG: ${{ github.sha }}
 
 jobs:
-  build:
+  # 이미지 태그를 한 번만 만들어 build(3개)와 update-manifest가 같은 값을 쓰게 한다
+  #   형식: <한국 날짜>-<시각>-<커밋 7자리>  예) 20261201-083015-d07928c
+  #   - 날짜·시각: 언제 빌드한 이미지인지 바로 보인다 (하루에 여러 번 빌드해도 겹치지 않게 초까지)
+  #   - 커밋 7자리: 어떤 소스로 만든 이미지인지 추적한다
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.tag.outputs.image_tag }}
+    steps:
+      - name: 이미지 태그 만들기 (한국 시간)
+        id: tag
+        run: |
+          TAG="$(TZ=Asia/Seoul date +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          echo "image_tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "이미지 태그: ${TAG}"
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ needs.prepare.outputs.image_tag }}
     strategy:
       matrix:
         service: [order-service, product-service, store-front]
@@ -52,8 +70,10 @@ jobs:
           tags: ${{ env.ACR_NAME }}.azurecr.io/aks-store-demo/${{ matrix.service }}:${{ env.IMAGE_TAG }}
 
   update-manifest:
-    needs: build
+    needs: [prepare, build]
     runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ needs.prepare.outputs.image_tag }}
     steps:
       - uses: actions/checkout@v4
 
@@ -71,5 +91,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add deploy/demo/kustomization.yaml
-          git commit -m "deploy(demo): aks-store ${IMAGE_TAG::7} [skip ci]" || { echo "변경 없음"; exit 0; }
+          git commit -m "deploy(demo): aks-store ${IMAGE_TAG} [skip ci]" || { echo "변경 없음"; exit 0; }
           git push

@@ -1,4 +1,4 @@
-# aks-store-demo (demo 환경) — Argo CD가 이 폴더를 배포한다1123
+# aks-store-demo (demo 환경) — Argo CD가 이 폴더를 배포한다
 # 원본 매니페스트는 그대로 두고, 환경에 맞는 차이만 여기서 덮어쓴다
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -12,7 +12,7 @@ patches:
 - path: store-front-internal-lb.yaml
 
 # 모든 이미지를 우리 ACR에서 받는다 (Firewall은 ACR만 허용, §3-3)
-# 앱 3개의 newTag는 CI(GitHub Actions)가 커밋 SHA로 바꿔 커밋한다
+# 앱 3개의 newTag는 CI(GitHub Actions)가 "<한국 날짜>-<시각>-<커밋 7자리>"로 바꿔 커밋한다 (예: 20261201-083015-d07928c)
 images:
 - name: busybox
   newName: acrdemohubgwlee.azurecr.io/library/busybox
