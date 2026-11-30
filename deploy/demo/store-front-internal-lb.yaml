@@ -1,9 +1,12 @@
 # store-front를 공인 LB가 아니라 내부 LB(업무계 VNet 사설 IP)로 노출한다
 # 원본은 type: LoadBalancer(공인)인데, UDR 클러스터에서 공인 LB를 쓰면 응답이 Firewall로 빠져
-# 비대칭 라우팅이 생긴다 (§5-4). 점프 VM에서 사설 IP로 접속해 확인한다.
+# 비대칭 라우팅이 생긴다 (§5-4).
+# IP를 10.20.3.240으로 고정한다 → 60-appgw-apim appgw_backend_ips와 같아야 한다
+#   노드 서브넷(10.20.0.0/22) 안이어야 하고, 10.20.3.250(Istio 내부 게이트웨이)과 겹치면 안 된다
 apiVersion: v1
 kind: Service
 metadata:
   name: store-front
   annotations:
     service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+    service.beta.kubernetes.io/azure-load-balancer-ipv4: "10.20.3.240"
