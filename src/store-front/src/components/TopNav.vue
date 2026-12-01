@@ -4,6 +4,8 @@
       <router-link to="/">
         <img src="/contoso-pet-store-logo.png" alt="Contoso Pet Store Logo" />
       </router-link>
+      <!-- 배포 확인용 표시 (CI/CD로 바뀐 이미지가 반영됐는지 눈으로 확인) -->
+      <span class="build-mark">gwlee</span>
     </div>
     <button class="hamburger" @click="toggleNav">
       <span class="hamburger-icon"></span>
@@ -55,6 +57,18 @@ nav {
 nav img {
   width: 100px;
   height: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.build-mark {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #ffd54f;
 }
 
 .nav-links {
