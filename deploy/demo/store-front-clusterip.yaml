@@ -1,0 +1,11 @@
+# store-front를 자체 LoadBalancer 없이 클러스터 내부(ClusterIP)로만 노출한다 (2026-12-02)
+# 원본(aks-store-quickstart.yaml)은 type: LoadBalancer(공인). 이전에는 내부 LB 10.20.3.240으로 바꿔 썼다.
+# 이제 진입은 Istio 내부 인그레스 게이트웨이(10.20.3.250) 하나뿐이다:
+#   AppGW → 10.20.3.250 (aks-istio-ingressgateway-internal) → Gateway/VirtualService(istio-store-front.yaml) → store-front:80
+# 앱마다 LB IP를 받지 않아도 되고, 진입 경로가 한 곳으로 모여 메시 정책(mTLS, 라우팅, 추적)을 적용할 수 있다 (D4)
+apiVersion: v1
+kind: Service
+metadata:
+  name: store-front
+spec:
+  type: ClusterIP

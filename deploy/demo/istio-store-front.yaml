@@ -1,0 +1,34 @@
+# 1) 정문: 입구 Envoy가 80 포트로 HTTP를 받게 한다
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: store-gateway
+  namespace: aks-store
+spec:
+  selector:
+    istio: aks-istio-ingressgateway-internal   # 애드온 내부 게이트웨이 Pod를 고르는 레이블
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"            # 호스트명 상관없이 받음 (테스트용)
+---
+# 2) 안내 데스크: 들어온 요청을 store-front로 보낸다
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: store-front
+  namespace: aks-store
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - store-gateway      # 위 Gateway 이름 (같은 네임스페이스라 이름만 씀)
+  http:
+    - route:
+        - destination:
+            host: store-front.aks-store.svc.cluster.local
+            port:
+              number: 80

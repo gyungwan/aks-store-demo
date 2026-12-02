@@ -7,9 +7,10 @@ namespace: aks-store
 
 resources:
 - aks-store-quickstart.yaml
+- istio-store-front.yaml
 
 patches:
-- path: store-front-internal-lb.yaml
+- path: store-front-clusterip.yaml
 
 # 모든 이미지를 우리 ACR에서 받는다 (Firewall은 ACR만 허용, §3-3)
 # 앱 3개의 newTag는 CI(GitHub Actions)가 "<한국 날짜>-<시각>-<커밋 7자리>"로 바꿔 커밋한다 (예: 20261201-083015-d07928c)
